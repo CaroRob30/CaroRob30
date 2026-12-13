@@ -1,44 +1,35 @@
 # Centro-de-Salud-NB
 
-**Caso de estudio técnico · Java Backend y seguridad de aplicaciones**
+Plataforma interna para organizar procesos clínicos, de inventario y administrativos de una unidad de salud. Reúne registros que antes se consultaban en papel o en archivos separados. El código institucional es privado.
 
-Plataforma web para digitalizar flujos administrativos y operativos de una unidad de salud. Este caso se centra en el módulo de referencias, que vincula la captura inicial con el seguimiento y la contrarreferencia.
+## Mi participación
 
-## Mi contribución
+Desde mi trabajo en la unidad, he participado en el desarrollo backend y en traducir necesidades operativas a reglas dentro de la aplicación. En Referencias trabajé en el consecutivo anual, la captura clínica, el seguimiento de Trabajo Social y la generación del formato imprimible. También he trabajado en la integración de cambios de esquema, la revisión de permisos y la separación de entornos de prueba. El alcance de la plataforma incluye módulos con distintos niveles de uso y validación.
 
-Trabajé en el desarrollo backend y la integración de flujos de la plataforma. En referencias, participé en el control de folios, la captura, el seguimiento por área y la generación de documentos. También trabajé en la evolución del esquema de datos y en la separación de entornos.
+## Alcance de la plataforma
 
-## Arquitectura
+| Área | Qué resuelve |
+| --- | --- |
+| Recetario y folios | Asignación y control de folios, captura de recetas e historial. |
+| Referencias y contrarreferencia | Captura médica, seguimiento por Trabajo Social, bitácora y formato PDF para el trámite. |
+| Farmacia | Dispensación de recetas, existencias por lote, movimientos, salidas registradas en Kardex y consulta de caducidades. |
+| Almacén | Control de insumos, entradas, existencias por lote, solicitudes y reportes. |
+| Activo fijo | Padrón, resguardos, conciliación y revisión de propuestas de baja. |
+| Gestión y control | Registro de incidencias, consulta de bitácoras, reportes y herramientas de conciliación de datos. |
 
-| Capa | Tecnología | Responsabilidad |
-| --- | --- | --- |
-| Presentación | Thymeleaf y Spring MVC | Formularios, consultas y vistas de seguimiento. |
-| Aplicación | Java y Spring Boot | Reglas de negocio para captura, folios y seguimiento. |
-| Seguridad de aplicación | Spring Security | Autenticación y autorización por rol. |
-| Persistencia | Spring Data JPA y PostgreSQL | Registro de referencias y conservación de su historial. |
-| Evolución del esquema | Flyway | Migraciones versionadas de base de datos. |
+## Arquitectura y decisiones
 
-## Decisiones técnicas
+La aplicación está organizada por módulos dentro de un mismo servicio. Usa **Java 17**, **Spring Boot**, **Spring MVC** y **Thymeleaf** para los flujos web. **Spring Security** aplica las reglas de acceso, **Spring Data JPA** y **PostgreSQL** almacenan los registros y **Flyway** versiona el esquema. El despliegue se ejecuta en **Railway**.
 
-| Reto | Decisión | Resultado funcional |
-| --- | --- | --- |
-| Mantener la continuidad entre el registro físico y el digital | Modelar un consecutivo anual para los folios y conservar el año en su identificación. | El folio digital puede cotejarse con el registro físico y el consecutivo puede reiniciarse con el cambio de año. |
-| Separar la captura del seguimiento | Distribuir las acciones por rol y registrar el seguimiento en una bitácora. | Las áreas pueden continuar el trámite desde el mismo expediente de referencia, con un historial de actuaciones. |
-| Dar continuidad al trámite en papel | Generar un PDF que reúne la referencia, el talón y la contrarreferencia. | La salida impresa mantiene vinculadas las partes del trámite. |
-| Probar cambios y evolucionar el esquema | Versionar las migraciones con Flyway y trabajar con una base de demostración separada. | El esquema puede evolucionar de forma ordenada y el flujo de demostración se puede revisar con datos de prueba. |
+- **Folios anuales.** El consecutivo de referencias conserva el año para que pueda cotejarse con la libreta física y reiniciarse al cambiar de ejercicio sin perder el historial.
+- **Responsabilidades por área.** El personal médico registra la referencia y Trabajo Social continúa el seguimiento en el mismo expediente. Las acciones se controlan en el servidor, de acuerdo con el rol que las ejecuta.
+- **Recetas y movimientos de farmacia.** La dispensación vincula la receta con los movimientos que actualizan existencias. El Kardex permite distinguir las salidas registradas de otros registros de consulta.
+- **Migraciones y verificación.** Los cambios de esquema se registran con Flyway. El repositorio incluye pruebas sobre el formato y control de folios, las restricciones de acceso, la salida PDF, la dispensación y el Kardex.
 
-## Seguridad aplicada
-
-- **Autorización por rol.** Las acciones de captura, seguimiento y consulta responden a responsabilidades distintas. La autorización en el backend complementa los menús y las vistas por rol.
-- **Separación de privilegios.** La aplicación y el proceso de migración de base de datos tienen responsabilidades distintas, con permisos acordes a cada función.
-- **Configuración por entorno.** La configuración de ejecución se administra por entorno. La base de demostración se mantiene separada de producción.
-
-El código institucional es privado. El caso de estudio documenta el diseño a nivel funcional.
+La demostración pública se prepara como un servicio separado, con datos sintéticos y un perfil fijo de consulta para recetas, folios, existencias y lotes. El acceso público sigue pendiente de validación externa.
 
 ## English summary
 
-Centro-de-Salud-NB is a Spring Boot web application supporting administrative and operational workflows at a healthcare unit. I worked on backend development and workflow integration, including annual referral numbering, role-specific intake and follow-up, and PDF generation.
+Centro-de-Salud-NB is an internal Java and Spring Boot application for a healthcare unit. It covers prescriptions and folios, referrals, pharmacy, supplies, fixed assets, and administrative records. My work includes referral numbering, role-based intake and follow-up, printable documents, and work on database migrations and environment separation. The institutional repository is private.
 
-The referral workflow preserves continuity with paper records through annual identifiers and printable documents. Spring Security supports role-based authorization, PostgreSQL stores workflow records, and Flyway versions database schema changes. The demo database is separate from production, and application runtime and schema migrations use distinct database privileges.
-
-[Volver al portafolio](https://github.com/CaroRob30).
+[Volver al portafolio](../README.md).
